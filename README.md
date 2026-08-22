@@ -32,10 +32,18 @@ git clone <this repo> && cd spine-skia && npm install && npm run build
 npm install file:../spine-skia
 ```
 
-`@shopify/react-native-skia` (>= 2.2.12, < 3) is a peer dependency and is expected to be
+`@shopify/react-native-skia` (>= 2.2.12, < 2.10) is a peer dependency and is expected to be
 installed and working in your app already. `@esotericsoftware/spine-core` comes along as a
 direct dependency, and this package re-exports all of it, so `AnimationState`,
 `Skeleton`, `TrackEntry`, `Physics` and friends are importable from here.
+
+The upper bound is a packaging decision, not a technical limit: this code is verified
+working on 2.11.0 too. react-native-skia 2.10.0 introduced a peer requirement on
+`react-native-worklets >= 0.7.0`, and consuming apps pinned to an earlier worklets release
+cannot resolve it. Because npm does not backtrack version selection on an optional peer
+conflict, a range that merely *permits* 2.10+ is enough for npm to choose it and fail. The
+cap keeps resolution deterministic for those apps; raise it once your app is on worklets
+0.7 or later.
 
 ## Usage
 
@@ -159,9 +167,9 @@ npm run test:pixels    # headless: renders, diffs, writes images to test/out/
 npm run test:web       # serves test.html: live side-by-side with an amplified diff
 ```
 
-Verified against react-native-skia 2.2.12 (the bottom of the supported peer range), 2.9.1
-and 2.11.0, each with the CanvasKit version that release ships. Identical result in every
-case:
+Verified against react-native-skia 2.2.12 and 2.9.1 — the two ends of the supported peer
+range — and also 2.11.0, each with the CanvasKit version that release ships. Identical
+result in every case:
 
 | case | max channel diff | differing pixels |
 | --- | --- | --- |

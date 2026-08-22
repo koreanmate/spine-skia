@@ -32,7 +32,7 @@
     "@esotericsoftware/spine-core": "4.3.13"
   },
   "peerDependencies": {
-    "@shopify/react-native-skia": ">=2.2.12 <3.0.0"
+    "@shopify/react-native-skia": ">=2.2.12 <2.10.0"
   },
   "devDependencies": {
     "@esotericsoftware/spine-canvaskit": "4.3.13",
