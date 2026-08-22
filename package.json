@@ -1,0 +1,44 @@
+{
+  "name": "@webtoontoday/spine-skia",
+  "version": "0.1.0",
+  "description": "Spine Runtimes for React Native, rendered with react-native-skia",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "files": [
+    "dist/**/*",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:test": "tsc -p tsconfig.test.json",
+    "test:setup": "node test/setup.mjs",
+    "test:bundle": "esbuild test/main.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=test/build/browser.js --alias:@shopify/react-native-skia=./test/skia-web.ts",
+    "test:pixels": "esbuild test/node-entry.ts --bundle --format=esm --platform=node --outfile=test/build/node.mjs --alias:@shopify/react-native-skia=./test/skia-web.ts --external:canvaskit-wasm --log-level=error && node test/build/node.mjs",
+    "test:web": "npm run test:bundle && node -e \"console.log('open http://localhost:8080/test.html')\" && python3 -m http.server 8080 --directory test"
+  },
+  "keywords": [
+    "spine",
+    "react-native",
+    "skia",
+    "animations",
+    "2d",
+    "skeletal"
+  ],
+  "license": "LicenseRef-LICENSE",
+  "dependencies": {
+    "@esotericsoftware/spine-core": "4.3.13"
+  },
+  "peerDependencies": {
+    "@shopify/react-native-skia": ">=2.11.0"
+  },
+  "devDependencies": {
+    "@esotericsoftware/spine-canvaskit": "^4.3.13",
+    "@shopify/react-native-skia": "2.11.0",
+    "@types/node": "^26.2.0",
+    "canvaskit-wasm": "^0.41.0",
+    "esbuild": "^0.28.2",
+    "typescript": "5.9.3"
+  }
+}
