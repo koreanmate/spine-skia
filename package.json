@@ -1,5 +1,5 @@
 {
-  "name": "@webtoontoday/spine-skia",
+  "name": "@koreanmate/spine-skia",
   "version": "0.1.0",
   "description": "Spine Runtimes for React Native, rendered with react-native-skia",
   "main": "dist/index.js",
@@ -10,6 +10,7 @@
     "README.md"
   ],
   "scripts": {
+    "prepare": "npm run build",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "typecheck:test": "tsc -p tsconfig.test.json",
@@ -31,13 +32,13 @@
     "@esotericsoftware/spine-core": "4.3.13"
   },
   "peerDependencies": {
-    "@shopify/react-native-skia": ">=2.11.0"
+    "@shopify/react-native-skia": ">=2.2.12 <3.0.0"
   },
   "devDependencies": {
-    "@esotericsoftware/spine-canvaskit": "^4.3.13",
-    "@shopify/react-native-skia": "2.11.0",
+    "@esotericsoftware/spine-canvaskit": "4.3.13",
+    "@shopify/react-native-skia": "2.9.1",
     "@types/node": "^26.2.0",
-    "canvaskit-wasm": "^0.41.0",
+    "canvaskit-wasm": "0.41.0",
     "esbuild": "^0.28.2",
     "typescript": "5.9.3"
   }

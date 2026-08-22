@@ -32,7 +32,7 @@ git clone <this repo> && cd spine-skia && npm install && npm run build
 npm install file:../spine-skia
 ```
 
-`@shopify/react-native-skia` (>= 2.11) is a peer dependency and is expected to be
+`@shopify/react-native-skia` (>= 2.2.12, < 3) is a peer dependency and is expected to be
 installed and working in your app already. `@esotericsoftware/spine-core` comes along as a
 direct dependency, and this package re-exports all of it, so `AnimationState`,
 `Skeleton`, `TrackEntry`, `Physics` and friends are importable from here.
@@ -159,7 +159,9 @@ npm run test:pixels    # headless: renders, diffs, writes images to test/out/
 npm run test:web       # serves test.html: live side-by-side with an amplified diff
 ```
 
-Latest run, on the CanvasKit version react-native-skia's web backend actually ships:
+Verified against react-native-skia 2.2.12 (the bottom of the supported peer range), 2.9.1
+and 2.11.0, each with the CanvasKit version that release ships. Identical result in every
+case:
 
 | case | max channel diff | differing pixels |
 | --- | --- | --- |
